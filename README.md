@@ -4,12 +4,6 @@ A simple and useful web app that analyzes any YouTube playlist and gives meaning
 
 ---
 
-## 🌐 Live Demo
-
-
-
----
-
 ## 🚀 Features
 
 * 📊 Total number of videos in the playlist
