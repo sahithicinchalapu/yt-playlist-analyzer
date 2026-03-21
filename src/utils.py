@@ -54,3 +54,14 @@ def get_extremes(videos):
     shortest = min(valid, key=lambda x: x['duration'])
 
     return longest['title'], shortest['title']
+
+def estimate_watch_time(durations, speed=1.0):
+    total = sum(d for d in durations if d)
+
+    adjusted = total / speed
+
+    h = int(adjusted // 3600)
+    m = int((adjusted % 3600) // 60)
+    s = int(adjusted % 60)
+
+    return f"{h}h {m:02d}m {s:02d}s"

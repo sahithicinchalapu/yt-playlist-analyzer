@@ -1,20 +1,34 @@
+from flask import Flask, render_template, request
 from src.scraper import get_playlist_data
-from src.utils import total_duration, average_length, get_extremes
+from src.utils import total_duration, average_length, get_extremes, estimate_watch_time
+from flask import Flask, render_template, request, redirect, url_for
 
-url = input("Enter playlist URL: ")
+app = Flask(__name__)
 
-titles, durations = get_playlist_data(url)
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        url = request.form["url"]
 
-# create video dicts (for extremes)
-videos = [{"title": t, "duration": d} for t, d in zip(titles, durations)]
+        titles, durations = get_playlist_data(url)
+        videos = [{"title": t, "duration": d} for t, d in zip(titles, durations)]
 
-print("\n📊 Playlist Analysis\n")
+        return render_template(
+            "index.html",
+            count=len(titles),
+            total=total_duration(durations),
+            avg=average_length(durations),
+            longest=get_extremes(videos)[0],
+            shortest=get_extremes(videos)[1],
+            speed1=estimate_watch_time(durations, 1),
+            speed125=estimate_watch_time(durations, 1.25),
+            speed15=estimate_watch_time(durations, 1.5),
+            speed175=estimate_watch_time(durations, 1.75),
+            speed2=estimate_watch_time(durations, 2),
+        )
 
-print("Total Videos:", len(titles))
-print("Total Duration:", total_duration(durations))
-print("Average Duration:", average_length(durations))
+    return render_template("index.html")
 
-longest, shortest = get_extremes(videos)
 
-print("Longest Video:", longest)
-print("Shortest Video:", shortest)
+if __name__ == "__main__":
+    app.run(debug=True)

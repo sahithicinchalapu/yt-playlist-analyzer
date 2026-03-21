@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YT Playlist Analyzer</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎥 YouTube Playlist Analyzer</h1>
+
+      <form method="POST">
+      <input type="text" name="url" placeholder="Paste Playlist URL..." required>
+      <button type="submit">Analyze</button>
+  </form>
+
+    
+{% if total %}
+    <h2>📊 Results</h2>
+    <br>
+    <p>Total Videos: {{count}}</p>
+    <p>Total Duration: {{total}}</p>
+    <p>Average Duration: {{avg}}</p>
+    <p>Longest Video: {{longest}}</p>
+    <p>Shortest Video: {{shortest}}</p>
+    <br>
+    <h3>⏱ Watch Time</h3>
+    <p>1x: {{speed1}}</p>
+    <p>1.25x: {{speed125}}</p>
+    <p>1.5x: {{speed15}}</p>
+    <p>1.75x: {{speed175}}</p>
+    <p>2x: {{speed2}}</p>
+{% endif %}
+
+</body>
+</html>
